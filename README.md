@@ -367,8 +367,10 @@ Select patch
 | 1.19.x ~ 1.21.0  | YES | [proxy_connect_rewrite_1018.patch](patch/proxy_connect_rewrite_1018.patch) |
 | 1.21.1 ~ 1.22.x  | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
 | 1.23.x ~ 1.24.0  | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
-| 1.25.0 ~ 1.26.x  | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
-| 1.27.1           | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
+| 1.25.0 ~ 1.27.1  | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
+| 1.27.2 ~ 1.28.x  | YES | [proxy_connect_rewrite_102101.patch](patch/proxy_connect_rewrite_102101.patch) |
+| 1.29.3 ~ 1.29.x  | YES | [proxy_connect_rewrite_103004.patch](patch/proxy_connect_rewrite_103004.patch) |
+| 1.30.x           | YES | [proxy_connect_rewrite_103004.patch](patch/proxy_connect_rewrite_103004.patch) |
 
 | OpenResty version | enable REWRITE phase | patch |
 | --: | --: | --: |
@@ -383,6 +385,8 @@ Select patch
 
 * `proxy_connect_<VERSION>.patch` disables nginx REWRITE phase for CONNECT request by default, which means `if`, `set`, `rewrite_by_lua` and other REWRITE phase directives cannot be used.
 * `proxy_connect_rewrite_<VERSION>.patch` enables these REWRITE phase directives.
+* `proxy_connect_rewrite_102101.patch` requires nginx < 1.29.3, and `proxy_connect_rewrite_103004.patch` requires nginx >= 1.29.3 (where `ngx_http_core_srv_conf_t.allow_connect` was introduced).
+* Recently tested nginx versions: 1.26.3 and 1.28.3 (with `proxy_connect_rewrite_102101.patch`), 1.30.4 and 1.30.9 (with `proxy_connect_rewrite_103004.patch`). The `1.29.3 ~ 1.29.x` mainline range is expected to work with `proxy_connect_rewrite_103004.patch`, but not tested.
 
 Build nginx
 -----------
@@ -736,6 +740,8 @@ Nginx Compatibility
 
 The latest module is compatible with the following versions of nginx:
 
+* 1.30.9  (version of 1.30.x)
+* 1.28.3  (version of 1.28.x)
 * 1.27.1  (mainline version of 1.27.x)
 * 1.26.2  (version of 1.26.x)
 * 1.24.0  (version of 1.24.x)
